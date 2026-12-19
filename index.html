@@ -280,7 +280,7 @@ button.card.dim{opacity:.45;cursor:not-allowed}
 }
 [data-deck="plain"] .card .r{font-size:18px}
 [data-deck="plain"] .card .s{font-size:17px}
-[data-deck="plain"] .card .big{font-size:30px;opacity:.14}
+[data-deck="plain"] .card .big{font-size:30px;opacity:.88}
 [data-deck="plain"] .card.red{color:#c62828}
 [data-deck="plain"] .card.winning{box-shadow:0 0 0 4px rgba(212,175,55,.35),0 1px 3px rgba(0,0,0,.22)}
 [data-deck="plain"] .opp .backs{color:#e8e8e8}
@@ -315,7 +315,7 @@ button.card.dim{opacity:.45;cursor:not-allowed}
 .pv-card.pv-ornate{background:linear-gradient(155deg,#fffbe9,#f5e19a);border:2px solid #a8842a;border-radius:7px;box-shadow:0 2px 5px rgba(0,0,0,.35), inset 0 0 0 2px #fffdf2, inset 0 0 0 3px rgba(168,132,42,.6)}
 .pv-card.pv-ornate.red{color:#8e1f2f}
 .pv-card.pv-plain{background:#fff;border:1px solid #c9c9c9;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.2);font-family:Verdana,Arial,sans-serif;color:#22252a}
-.pv-card.pv-plain .big{opacity:.14;font-size:17px}
+.pv-card.pv-plain .big{opacity:.88;font-size:17px}
 .pv-card.pv-plain.red{color:#c62828}
 .pv-card.pv-midnight{background:linear-gradient(160deg,#26314f,#10172a);border:1px solid #54679a;color:#edf0ff;box-shadow:0 2px 5px rgba(0,0,0,.45)}
 .pv-card.pv-midnight.red{color:#ff8296}
@@ -696,6 +696,48 @@ a.ghost-btn{text-align:center;text-decoration:none;color:var(--text);box-sizing:
 .seat-slot{position:relative;z-index:2}
 .trick-area{z-index:1}
 @media (max-width:380px){ .opp .nm{font-size:12px} .opp .dt{font-size:9.5px} .board-cards .card.mini .big{font-size:17px} }
+
+.card .s,.pv-card .s{display:none}
+.card .r{font-size:21px}
+.card.mini .r{font-size:17px}
+/* Poker 18c: chip/card animations (cosmetic only, no layout shift) */
+.board-cards{perspective:600px}
+#hand{perspective:700px}
+@keyframes pkDeal{from{opacity:0;transform:translateY(-26px) rotate(-5deg) scale(.88)}to{opacity:1;transform:none}}
+@keyframes pkFlip{from{opacity:.2;transform:rotateY(88deg) scale(.96)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes pkWinPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.0)}50%{box-shadow:0 0 0 5px rgba(212,175,55,.55)}}
+.card.pk-deal{animation:pkDeal .38s cubic-bezier(.2,.9,.3,1.2) both}
+.card.pk-flip{animation:pkFlip .42s ease-out both;transform-origin:center}
+.card.pk-win{outline:3px solid var(--gold);animation:pkWinPulse .7s ease-in-out 3}
+.meld-card.pk-win{outline:2px solid var(--gold);border-radius:4px;padding:0 2px}
+.opp.pk-winner{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,55,.6)}
+#pkAnimLayer{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+.pk-chip{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,#ffe9a8 0 34%,var(--gold) 36% 62%,#9a7a1e 64% 100%);
+  border:3px dashed #fff6d8;color:#231a00;font:800 10px/24px Verdana,sans-serif;text-align:center;
+  box-shadow:0 3px 7px rgba(0,0,0,.45);will-change:transform,opacity}
+.pk-chip.big{width:38px;height:38px;margin:-19px 0 0 -19px;line-height:32px;font-size:11px}
+
+/* Poker 18c: big board cards — opponents wrap above, board full width */
+.table-grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:stretch}
+.table-grid .seat-slot{flex:1 1 29%;max-width:33.5%;min-width:0}
+.table-grid .seat-slot:empty{display:none}
+.table-grid .seat-left{order:1}.table-grid .seat-topleft{order:2}
+.table-grid .seat-top{order:3}.table-grid .seat-topright{order:4}
+.table-grid .seat-right{order:5}
+.table-grid .trick-area{order:10;flex:1 1 100%;width:100%;box-sizing:border-box}
+.board-cards{gap:5px}
+.board-cards .card.mini,.board-cards .board-slot{flex:1 1 0;max-width:56px}
+.board-cards .card.mini .r{font-size:18px}
+.board-cards .card.mini .big{font-size:31px}
+@media (min-width:640px){
+  .board-cards .card.mini,.board-cards .board-slot{max-width:68px}
+  .board-cards .card.mini .big{font-size:38px}
+}
+@media (prefers-reduced-motion: reduce){
+  .card.pk-deal,.card.pk-flip,.card.pk-win{animation:none}
+  #pkAnimLayer{display:none}
+}
 </style>
 </head>
 <body data-deck="classic">
@@ -851,32 +893,32 @@ a.ghost-btn{text-align:center;text-decoration:none;color:var(--text);box-sizing:
     <div class="deck-grid" id="deckGrid">
       <button class="deck-option sel" data-deck-choice="classic">
         <span class="deck-preview" aria-hidden="true">
-          <span class="pv-card"><span class="r">A</span><span class="s">♥</span><span class="big">♥</span></span>
-          <span class="pv-card red"><span class="r">K</span><span class="s">♥</span><span class="big">♥</span></span>
+          <span class="pv-card"><span class="r">A</span><span class="big">♥</span></span>
+          <span class="pv-card red"><span class="r">K</span><span class="big">♥</span></span>
         </span>
         <span class="deck-meta"><span class="deck-name">Classic</span><span class="deck-desc">The standard deck — clean white cards, traditional faces.</span></span>
         <span class="deck-check" aria-hidden="true">✓</span>
       </button>
       <button class="deck-option" data-deck-choice="ornate">
         <span class="deck-preview" aria-hidden="true">
-          <span class="pv-card pv-ornate"><span class="r">A</span><span class="s">♥</span><span class="big">♥</span></span>
-          <span class="pv-card pv-ornate red"><span class="r">K</span><span class="s">♥</span><span class="big">♥</span></span>
+          <span class="pv-card pv-ornate"><span class="r">A</span><span class="big">♥</span></span>
+          <span class="pv-card pv-ornate red"><span class="r">K</span><span class="big">♥</span></span>
         </span>
         <span class="deck-meta"><span class="deck-name">Ornate Gold</span><span class="deck-desc">Fancy casino style — cream parchment, gold double-rule trim and flourishes.</span></span>
         <span class="deck-check" aria-hidden="true">✓</span>
       </button>
       <button class="deck-option" data-deck-choice="plain">
         <span class="deck-preview" aria-hidden="true">
-          <span class="pv-card pv-plain"><span class="r">A</span><span class="s">♥</span><span class="big">♥</span></span>
-          <span class="pv-card pv-plain red"><span class="r">K</span><span class="s">♥</span><span class="big">♥</span></span>
+          <span class="pv-card pv-plain"><span class="r">A</span><span class="big">♥</span></span>
+          <span class="pv-card pv-plain red"><span class="r">K</span><span class="big">♥</span></span>
         </span>
         <span class="deck-meta"><span class="deck-name">Plain</span><span class="deck-desc">No frills at all — flat white cards, simple type, easy on the eyes.</span></span>
         <span class="deck-check" aria-hidden="true">✓</span>
       </button>
       <button class="deck-option" data-deck-choice="midnight">
         <span class="deck-preview" aria-hidden="true">
-          <span class="pv-card pv-midnight"><span class="r">A</span><span class="s">♥</span><span class="big">♥</span></span>
-          <span class="pv-card pv-midnight red"><span class="r">K</span><span class="s">♥</span><span class="big">♥</span></span>
+          <span class="pv-card pv-midnight"><span class="r">A</span><span class="big">♥</span></span>
+          <span class="pv-card pv-midnight red"><span class="r">K</span><span class="big">♥</span></span>
         </span>
         <span class="deck-meta"><span class="deck-name">Midnight</span><span class="deck-desc">Dark navy cards with pale ink — moody, sleek, great in a dim room.</span></span>
         <span class="deck-check" aria-hidden="true">✓</span>
@@ -1583,7 +1625,7 @@ $('installNowBtn').addEventListener('click', function(){
 <script>
 'use strict';
 /* ================= Poker engine + learning AI (inlined) ================= */
-var POKER_BUILD='2026-12-18b';
+var POKER_BUILD='2026-12-18c';
 /*
  * PokerEngine — Texas Hold'em engine + learning AI (tokens only, no money).
  * Plain ES2019, no imports. Attaches to global PokerEngine in the browser and
@@ -3623,7 +3665,7 @@ function cardEl(card, opts){
   var s=suitOf(card);
   var node=document.createElement(opts.button?'button':'div');
   node.className='card'+(s.red?' red':'')+(opts.mini?' mini':'')+(opts.winning?' winning':'');
-  node.innerHTML='<span class="r">'+rankLabel(card.rank)+'</span><span class="s">'+s.sym+'</span><span class="big">'+s.sym+'</span>';
+  node.innerHTML='<span class="r">'+rankLabel(card.rank)+'</span><span class="big">'+s.sym+'</span>';
   node.setAttribute('aria-label', rankLabel(card.rank)+' of '+s.name);
   return node;
 }
@@ -3665,6 +3707,149 @@ function renderScores(){
       ? 'Hand '+G.handNo+' · '+streetLabel()+' · blinds '+SMALL_BLIND+' / '+BIG_BLIND+
         ' · your stack '+fmt(G.players[0].chips)+' tokens'
       : 'No game in progress.';
+  }
+}
+
+/* ================= Chip/card animations (18c) =================
+   Cosmetic only: diffs consecutive renders and animates what
+   changed. Never blocks input, never touches game state; solo
+   and guest mirror both just render G, so both animate. */
+var pkPrev=null;
+function pkReduced(){
+  try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  catch(e){ return false; }
+}
+function pkSnap(){
+  if(!G || !G.players) return null;
+  return {
+    handNo:G.handNo, phase:G.phase, street:G.street,
+    board:(G.board||[]).map(cardKey),
+    hero:(G.players[0]&&G.players[0].hand||[]).map(cardKey),
+    bets:G.players.map(function(p){ return p.bet||0; }),
+    totalBets:G.players.map(function(p){ return p.totalBet||0; }),
+    pot:G.pot||0,
+    winners:(G.phase==='scoring'&&G.lastResult)?(G.lastResult.winners||[]).slice():null,
+    payouts:(G.phase==='scoring'&&G.lastResult)?(G.lastResult.payouts||[]).slice():null
+  };
+}
+function pkSeatEl(i){
+  if(i===0) return el('hand');
+  return document.querySelector('.opp[data-seat="'+i+'"]');
+}
+function pkCenter(node){
+  if(!node) return null;
+  var r=node.getBoundingClientRect();
+  if(!r.width && !r.height) return null;
+  return {x:r.left+r.width/2, y:r.top+r.height/2};
+}
+function pkFlyChips(fromNode,toNode,amount,big,delay){
+  if(pkReduced() || !fromNode || !toNode || !(amount>0)) return;
+  var a=pkCenter(fromNode), b=pkCenter(toNode);
+  if(!a || !b) return;
+  var layer=el('pkAnimLayer');
+  if(!layer){
+    layer=document.createElement('div'); layer.id='pkAnimLayer';
+    layer.setAttribute('aria-hidden','true'); document.body.appendChild(layer);
+  }
+  var n=big?3:(amount>=100?3:amount>=40?2:1);
+  for(var k=0;k<n;k++){
+    (function(k){
+      var chip=document.createElement('div');
+      chip.className='pk-chip'+(big?' big':'');
+      chip.textContent=k===0?fmt(amount):'';
+      chip.style.left=a.x+'px'; chip.style.top=a.y+'px';
+      layer.appendChild(chip);
+      var dx=b.x-a.x+(k-(n-1)/2)*14, dy=b.y-a.y-(k%2)*8;
+      var anim=chip.animate([
+        {transform:'translate(0,0) scale(.7)',opacity:0},
+        {transform:'translate('+(dx*.25)+'px,'+(dy*.25-26)+'px) scale(1.05)',opacity:1,offset:.35},
+        {transform:'translate('+dx+'px,'+dy+'px) scale(.85)',opacity:1,offset:.85},
+        {transform:'translate('+dx+'px,'+dy+'px) scale(.6)',opacity:0}
+      ],{duration:big?720:560,delay:(delay||0)+k*70,easing:'cubic-bezier(.25,.8,.35,1)',fill:'both'});
+      anim.onfinish=function(){ chip.remove(); };
+      setTimeout(function(){ if(chip.parentNode) chip.remove(); },2200);
+    })(k);
+  }
+}
+function pkWinningKeys(){
+  /* Best-five card keys for each showdown winner (gold highlight). */
+  var keys={};
+  if(!G || G.phase!=='scoring' || !G.lastResult || !G.lastResult.showdown) return keys;
+  (G.lastResult.winners||[]).forEach(function(seat){
+    var hole=null;
+    if(seat===0) hole=G.players[0].hand;
+    else if(G.revealed && G.revealed[seat]) hole=G.revealed[seat];
+    if(!hole || hole.length<2 || !G.board || G.board.length<3) return;
+    try{
+      var ints=hole.map(shellCardToEngine).concat(G.board.map(shellCardToEngine));
+      PokerEngine.evaluate7(ints).best5.forEach(function(c){
+        keys[cardKey(engineCardToShell(c))]=true;
+      });
+    }catch(e){}
+  });
+  return keys;
+}
+function pkAnimate(prev,cur){
+  if(!cur || pkReduced()) return;
+  if(!prev) prev={handNo:-1,hero:[],board:[],totalBets:[],winners:null,phase:''};
+  var newHand=cur.handNo!==prev.handNo;
+  /* Hole cards dealt: slide/flip in, staggered. */
+  if(newHand || (prev.hero.length<2 && cur.hero.length>=2)){
+    var heroCards=el('hand')?el('hand').children:[];
+    for(var h=0;h<heroCards.length;h++){
+      heroCards[h].classList.add('pk-deal');
+      heroCards[h].style.animationDelay=(h*130)+'ms';
+    }
+    /* Opponent backs pop in too. */
+    document.querySelectorAll('.opp .backs').forEach(function(bx,idx){
+      bx.animate([{opacity:0,transform:'translateY(-10px) scale(.8)'},
+                  {opacity:1,transform:'none'}],
+                 {duration:340,delay:idx*80,easing:'ease-out',fill:'both'});
+    });
+  }
+  /* Board cards flip in as each street lands. */
+  if(!newHand && cur.board.length>prev.board.length){
+    var bc=el('boardCards')?el('boardCards').children:[];
+    for(var i=prev.board.length;i<cur.board.length && i<bc.length;i++){
+      bc[i].classList.add('pk-flip');
+      bc[i].style.animationDelay=((i-prev.board.length)*150)+'ms';
+    }
+  }
+  var potNode=el('potLine');
+  if(cur.winners && !prev.winners){
+    /* Hand just ended: pot slides to each winner. */
+    cur.winners.forEach(function(seat,idx){
+      var amt=cur.payouts?cur.payouts[seat]:0;
+      pkFlyChips(potNode,pkSeatEl(seat),amt,true,idx*160);
+      var box=pkSeatEl(seat);
+      if(box && seat!==0) box.classList.add('pk-winner');
+    });
+  } else if(!newHand && cur.phase==='playing'){
+    /* Bets/calls/raises: chips slide from bettor to the pot.
+       Street change resets bets to 0 — totalBet still rises. */
+    cur.totalBets.forEach(function(tb,i){
+      var added=tb-(prev.totalBets[i]||0);
+      if(added>0 && prev.handNo===cur.handNo)
+        pkFlyChips(pkSeatEl(i),potNode,added,false,i*40);
+    });
+  }
+  /* Winning-hand highlight at showdown. */
+  if(cur.winners){
+    var keys=pkWinningKeys();
+    var bc2=el('boardCards')?el('boardCards').children:[];
+    (G.board||[]).forEach(function(c,i){
+      if(keys[cardKey(c)] && bc2[i]) bc2[i].classList.add('pk-win');
+    });
+    var hc=el('hand')?el('hand').children:[];
+    (G.players[0].hand||[]).forEach(function(c,i){
+      if(keys[cardKey(c)] && hc[i]) hc[i].classList.add('pk-win');
+    });
+    document.querySelectorAll('.opp .meld-card').forEach(function(mc){
+      /* revealed mini cards: match by rank+suit text */
+      var t=mc.textContent;
+      (G.board||[]).concat([].concat.apply([],Object.keys(G.revealed||{}).map(function(k){return G.revealed[k];})))
+        .forEach(function(c){ if(keys[cardKey(c)] && t===rankLabel(c.rank)+suitOf(c).sym) mc.classList.add('pk-win'); });
+    });
   }
 }
 function renderAll(){
@@ -3710,6 +3895,8 @@ function renderAll(){
   if(typeof MP!=='undefined' && MP && MP.active && MP.isHost && typeof mpHostSync==='function') mpHostSync();
   /* Tutorial: keep the guide bar in step with the table. */
   tutRender();
+  /* 18c animations: diff this render against the last. */
+  try{ var pkCur=pkSnap(); pkAnimate(pkPrev,pkCur); pkPrev=pkCur; }catch(e){}
 }
 function renderSeats(){
   /* Seats around the table: opponents sit left, top-left, top,
@@ -3728,6 +3915,7 @@ function renderSeats(){
       var away=false;
       if(typeof MP!=='undefined' && MP && MP.active && typeof mpIsViewSeatAway==='function') away=mpIsViewSeatAway(i);
       var div=document.createElement('div');
+      div.setAttribute('data-seat',i);
       div.className='opp'+(G.current===i&&G.phase==='playing'?' turn':'')+(away?' away':'')+
         (p.folded&&p.inHand?' folded':'');
       var revealed=(G.revealed && G.revealed[i]) || null;
