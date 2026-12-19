@@ -1,0 +1,32 @@
+{
+  "background_color": "#0b2e1f",
+  "description": "Texas Hold'em poker with friends — live multiplayer, voice chat, and bots that learn how you play. Tokens only, no ads.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "./index.html",
+  "name": "Poker",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Poker",
+  "start_url": "__POKER_LIVE_URL__",
+  "theme_color": "#14532d"
+}
