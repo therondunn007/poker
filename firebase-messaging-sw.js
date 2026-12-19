@@ -18,7 +18,7 @@ messaging.onBackgroundMessage(function (payload) {
   var notif = payload.notification || {};
   var title = data.title || notif.title || 'Someone joined your Poker table';
   var body = data.body || notif.body || 'Tap to jump in.';
-  var url = data.url || '__POKER_LIVE_URL__';
+  var url = data.url || 'https://poker-two-kappa.vercel.app';
   self.registration.showNotification(title, {
     body: body,
     icon: '/icon-192.png',
@@ -31,7 +31,7 @@ messaging.onBackgroundMessage(function (payload) {
 
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
-  var url = (event.notification.data && event.notification.data.url) || '__POKER_LIVE_URL__';
+  var url = (event.notification.data && event.notification.data.url) || 'https://poker-two-kappa.vercel.app';
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
       for (var i = 0; i < list.length; i++) {

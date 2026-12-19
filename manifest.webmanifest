@@ -27,6 +27,6 @@
   "orientation": "portrait",
   "scope": "./",
   "short_name": "Poker",
-  "start_url": "__POKER_LIVE_URL__",
+  "start_url": "https://poker-two-kappa.vercel.app",
   "theme_color": "#14532d"
 }
