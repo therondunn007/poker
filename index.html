@@ -670,6 +670,32 @@ a.ghost-btn{text-align:center;text-decoration:none;color:var(--text);box-sizing:
 @media (max-width:380px){ .board-slot{width:28px;height:40px} .pot-line{font-size:13.5px} }
 .score-card .pts{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:460px){ .score-card .pts .muted{display:none} .score-card .pts{font-size:16px} }
+
+/* Poker 18b: no-overlap table (Theron phone report) */
+.topbar{flex-wrap:nowrap;gap:6px}
+.brand{flex:1 1 auto;min-width:0;gap:7px}
+.brand .heart-badge{width:30px;height:30px;font-size:19px;flex:none}
+.brand h1{font-size:18px;white-space:nowrap;overflow:visible}
+.chip{flex:none;font-size:10.5px;padding:5px 7px}
+.icon-btn{flex:none;padding:6px 9px;font-size:13.5px}
+@media (max-width:430px){ .brand h1{font-size:16.5px} #wakeTxt{display:none} .chip{padding:6px} }
+.table-grid{grid-template-columns:minmax(66px,1fr) minmax(0,2.05fr) minmax(66px,1fr);gap:6px}
+.trick-area{min-width:0;overflow:hidden}
+.board-zone{width:100%;box-sizing:border-box;padding:6px 4px}
+.board-cards{width:100%;gap:3px;min-height:0}
+.board-cards .card.mini,.board-cards .board-slot{flex:1 1 0;min-width:0;width:auto;max-width:46px;height:auto;aspect-ratio:5/7;padding:3px 4px;box-sizing:border-box}
+.board-cards .card.mini .r,.board-cards .card.mini .s{font-size:13px}
+.board-cards .card.mini .big{font-size:20px}
+.street-line,.pot-line{white-space:normal;overflow-wrap:break-word;max-width:100%}
+.opp{max-width:100%;box-sizing:border-box;padding:5px 4px}
+.opp .nm,.seat-name{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;overflow-wrap:break-word;line-height:1.2;font-size:13px}
+.opp .pos{font-size:10.5px;color:var(--gold-soft);line-height:1.25;overflow-wrap:break-word}
+.opp .dt{white-space:normal;overflow-wrap:break-word;line-height:1.35}
+.opp .backs{white-space:normal;overflow:visible}
+.score-card .who,.score-card .sub{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.seat-slot{position:relative;z-index:2}
+.trick-area{z-index:1}
+@media (max-width:380px){ .opp .nm{font-size:12px} .opp .dt{font-size:9.5px} .board-cards .card.mini .big{font-size:17px} }
 </style>
 </head>
 <body data-deck="classic">
@@ -1557,7 +1583,7 @@ $('installNowBtn').addEventListener('click', function(){
 <script>
 'use strict';
 /* ================= Poker engine + learning AI (inlined) ================= */
-var POKER_BUILD='2026-12-18a';
+var POKER_BUILD='2026-12-18b';
 /*
  * PokerEngine — Texas Hold'em engine + learning AI (tokens only, no money).
  * Plain ES2019, no imports. Attaches to global PokerEngine in the browser and
@@ -3725,7 +3751,7 @@ function renderSeats(){
       else if(p.lastAction) status=p.lastAction;
       else if(p.bet>0) status='Bet '+fmt(p.bet);
       else status='Waiting';
-      div.innerHTML='<div class="nm">'+escHtml(p.name)+(away?' ⏳':'')+(tag?' · '+tag:'')+'</div>'+
+      div.innerHTML='<div class="nm">'+escHtml(p.name)+(away?' ⏳':'')+'</div>'+(tag?'<div class="pos">'+tag+'</div>':'')+
         '<div class="backs" aria-hidden="true">'+cardsHtml+'</div>'+
         '<div class="dt"><b>'+fmt(p.chips)+'</b> tokens'+
         (p.bet>0 && G.phase==='playing' ? ' · bet '+fmt(p.bet) : '')+
