@@ -93,7 +93,7 @@ module.exports = async (req, res) => {
     await guardRef.set({ ts: Date.now() });
 
     const code = (roomData.meta && roomData.meta.code) || room;
-    const url = '__POKER_LIVE_URL__?room=' + code;
+    const url = 'https://poker-two-kappa.vercel.app?room=' + code;
 
     const out = await sendPush(admin, db, [toUid], {
       // Data-only on purpose: a notification payload is auto-displayed by

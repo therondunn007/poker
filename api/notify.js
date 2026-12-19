@@ -52,7 +52,7 @@ module.exports = async (req, res) => {
     if (!uids.includes(joinerUid)) return res.status(403).json({ error: 'joiner is not seated at this table' });
 
     const code = (roomData.meta && roomData.meta.code) || room;
-    const url = '__POKER_LIVE_URL__?room=' + code;
+    const url = 'https://poker-two-kappa.vercel.app?room=' + code;
     const name = String(joinerName || 'Someone').slice(0, 40);
 
     const out = await sendPush(admin, db, uids.filter((u) => u !== joinerUid), {
