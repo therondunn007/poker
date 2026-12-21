@@ -1,6 +1,6 @@
 {
   "background_color": "#0b2e1f",
-  "description": "Texas Hold'em poker with friends — live multiplayer, voice chat, and bots that learn how you play. Tokens only, no ads.",
+  "description": "Texas Hold'em poker with friends \u2014 live multiplayer, voice chat, and bots that learn how you play. Tokens only, no ads.",
   "display": "standalone",
   "icons": [
     {
@@ -28,5 +28,12 @@
   "scope": "./",
   "short_name": "Poker",
   "start_url": "https://poker-two-kappa.vercel.app",
-  "theme_color": "#14532d"
+  "theme_color": "#14532d",
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "handle_links": "preferred"
 }
